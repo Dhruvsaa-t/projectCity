@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>YatraDham · Badrinath Destination Guide</title>
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+
+  <!-- ===== STICKY NAV WITH SECTION LINKS ===== -->
+  <nav class="sticky-nav">
+    <div class="container nav-flex">
+      <div class="nav-logo">YatraDham</div>
+      <div class="nav-links">
+        <a href="#food"><i class="fas fa-utensils"></i> Food</a>
+        <a href="#transport"><i class="fas fa-bus"></i> Transport</a>
+        <a href="#temple-info"><i class="fas fa-temple"></i> Temple</a>
+        <a href="#faq"><i class="fas fa-question-circle"></i> FAQ</a>
+        <a href="#services"><i class="fas fa-hand-holding-heart"></i> Services</a>
+      </div>
+      <a href="" target="_blank" id="roomBookButton"><button class="btn-cta-small"><i class="fas fa-bolt"></i> Book</button></a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1 id="cityName"></h1>
+      <div class="hero-sub">
+        <span id="temp"><i class="fas fa-thermometer-half"></i></span>
+        <span><i class="fas fa-clock"></i> Darshan: <span id="darshanTime"></span></span>
+      </div>
+      <div class="hero-actions">
+        <a href="" target="_blank" id="pujaButton1"><button class="btn-primary"><i class="fas fa-hands-praying"></i> Book Puja / Darshan</button></a>
+        <button class="btn-outline-light" onclick="window.location.href='tel:+911234567899'"><i class="fas fa-phone-alt"></i> Call Expert</button>
+      </div>
+    </section>
+
+    <!-- QUICK INFO -->
+    <div class="card-grid">
+      <div class="info-card"><i class="fas fa-temple"></i><span class="label">Average Temple distance</span><div class="value" id="templeDistance"></div></div>
+      <div class="info-card"><i class="fas fa-calendar-check"></i><span class="label">Average Check-in</span><div class="value" id="checkIn"></div></div>
+      <div class="info-card"><i class="fas fa-calendar-times"></i><span class="label">Average Check-out</span><div class="value" id="checkOut"></div></div>
+      <div class="info-card"><i class="fas fa-parking"></i><span class="label">Parking</span><div class="value" id="parking"></div></div>
+      <div class="info-card"><i class="fas fa-utensils"></i><span class="label">Food</span><div class="value" id="food"></div></div>
+      <div class="info-card"><i class="fas fa-bus"></i><span class="label">Transport</span><div class="value" id="transport"></div></div>
+    </div>
+
+    <!-- TEMPLE INFO (with id for nav) -->
+    <h2 id="temple-info" class="section-title"><i class="fas fa-info-circle"></i> Temple Darshan & Aarti</h2>
+    <table class="temple-table">
+      
+    </table>
+
+    <!-- PUJA / AARTI BOOKING -->
+    <div style="background: var(--orange-light); border-left: 6px solid var(--orange); padding: 20px 22px; border-radius: var(--radius-sm); margin: 12px 0 24px;">
+      <h3 style="color:#7b3f00;"><i class="fas fa-hands-praying" style="color:var(--orange)"></i> Puja, Aarti & VIP Darshan Booking</h3>
+      <p style="margin: 4px 0 10px;">Book directly through YatraDham. Avoid queues, get VIP access.</p>
+      <a href="" target="_blank" id="pujaButton"><button class="btn-primary" style="padding: 12px 28px;"><i class="fas fa-ticket-alt"></i> Book Now</button></a>
+    </div>
+
+    <!-- REACHED EARLY -->
+    <h2 class="section-title"><i class="fas fa-clock"></i> Reached before check-in?</h2>
+    <p style="margin-bottom: 12px; color: #2d3f4f;">Instead of waiting, visit these nearby spiritual places:</p>
+    <div class="early-grid">
+      
+    </div>
+
+    <!-- TRANSPORTATION (with id for nav) -->
+    <h2 id="transport" class="section-title"><i class="fas fa-bus"></i> Transportation</h2>
+    <div class="two-col">
+    </div>
+
+    <!-- FOOD (with id for nav) -->
+    <h2 id="food" class="section-title"><i class="fas fa-utensils"></i> Food & Restaurants</h2>
+    <div class="card-grid card-grid-food" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+    </div>
+    <p class="package-highlight" id="freeFood" style="font-size:0.9rem; color:#475569; margin-top:-8px; margin-bottom:16px;"></p>
+    
+    <br>
+    <br>
+    <!-- YATRADHAM PACKAGE HIGHLIGHT -->
+    <div class="package-highlight" id="packages-container">
+      
+    </div>
+
+    <!-- FAQ (with id for nav) -->
+    <h2 id="faq" class="section-title"><i class="fas fa-question-circle"></i> FAQs (real customer queries)</h2>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)"><span>What to do if I reach Badrinath early?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">I visit nearby places of temple – Tapt Kund, Narad Kund, or Charan Paduka.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)"><span>Do you get Gujarati or Jain food easily?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Yes, at peak time Gujarati and Jain food is available. I am satisfied.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)"><span>How to go to Haridwar after Badrinath?</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">I take service of YatraDham package. Contact +91 1234567891.</div>
+    </div>
+
+    <!-- YATRADHAM SERVICES (with id for nav) -->
+    <h2 id="services" class="section-title"><i class="fas fa-hand-holding-heart"></i> YatraDham Services</h2>
+    <div class="service-grid">
+      <div class="service-card"><i class="fas fa-hotel"></i> Dharamshala</div>
+      <div class="service-card"><i class="fas fa-bed"></i> Hotel Booking</div>
+      <div class="service-card"><i class="fas fa-car"></i> Cab Booking</div>
+      <div class="service-card"><i class="fas fa-route"></i> Tour Package</div>
+      <div class="service-card"><i class="fas fa-pray"></i> Puja Booking</div>
+      <div class="service-card"><i class="fas fa-users"></i> Group Booking</div>
+    </div>
+
+    <!-- CONTACT / BOOKING -->
+    <div id="contact" style="margin-top: 32px; padding: 24px 22px; background: white; border-radius: var(--radius-sm); box-shadow: var(--shadow);">
+      <h3><i class="fas fa-phone-alt" style="color:var(--primary)"></i> Book Puja / VIP Darshan</h3>
+      <p><strong>📞 +91 9664842287</strong> (Call / WhatsApp for puja, aarti, VIP)</p>
+      <p style="margin-top: 8px;"><strong>🚐 YatraDham Cab & Package</strong><br> <strong>📞 +91 1234567891</strong></p>
+      <div style="display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap;">
+        <button class="btn-book" onclick="window.location.href='tel:+911234567899'"><i class="fas fa-phone"></i> Call Puja Desk</button>
+        <button class="btn-whatsapp" onclick="window.location.href='https:/wa.me/911234567899'"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- STICKY BOTTOM -->
+  <div class="sticky-bottom">
+    <div> <strong>YatraDham</strong> · Badrinath</div>
+    <div class="btn-group">
+      <a href="" target="_blank" id="roomBookButton1"><button class="btn-book"><i class="fas fa-hands-praying"></i> Book</button></a>
+      <button class="btn-whatsapp" onclick="window.location.href='https:/wa.me/911234567899'"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+      <button class="btn-call" onclick="window.location.href='tel:+911234567899'"><i class="fas fa-phone"></i> Call</button>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="backTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+
+  <script>
+    // FAQ toggle
+    function toggleFaq(el) {
+      const answer = el.nextElementSibling;
+      const icon = el.querySelector('i.fa-chevron-down');
+      if (answer.classList.contains('show')) {
+        answer.classList.remove('show');
+        icon.style.transform = 'rotate(0deg)';
+      } else {
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('show'));
+        document.querySelectorAll('.faq-question i.fa-chevron-down').forEach(i => i.style.transform = 'rotate(0deg)');
+        answer.classList.add('show');
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // Back to top
+    window.addEventListener('scroll', function() {
+      const btn = document.getElementById('backTopBtn');
+      if (window.scrollY > 400) btn.classList.add('show');
+      else btn.classList.remove('show');
+    });
+
+    // Smooth highlight for nav links (optional)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
